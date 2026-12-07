@@ -2,33 +2,30 @@ package com.abes.hrmsdatabase.service;
 
 import com.abes.hrmsdatabase.model.Employee;
 import com.abes.hrmsdatabase.repository.EmployeeRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class EmployeeService {
-    @Autowired
-    private EmployeeRepository employeeRepository;
+    private final EmployeeRepository employeeRepository;
 
-    public String createNewEmployee(Employee newEmp){
-//        Employee emp1=new Employee(200l,"Ram","Java FSD","developer","djkjk","ghgh");
-        employeeRepository.save(newEmp);
-        return "Employee is addedd successfully";
+    public EmployeeService(EmployeeRepository employeeRepository) {
+        this.employeeRepository = employeeRepository;
     }
 
-    public Employee getEmployeeById(long empid){
-        return  employeeRepository.findById(empid).orElse(null);
-    }
-
-
-
-    public String verification(Employee emp){
-        if(employeeRepository.existsByEmail(emp.getEmail())){
-            return "";
+    public Employee createNewEmployee(Employee employee) {
+        if (employee.getEmpId() < 1 || employee.getEmpName() == null || employee.getEmpName().isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "A valid employee ID and name are required.");
         }
-
-
-        return "";
+        if (employeeRepository.existsById(employee.getEmpId())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "This employee ID is already in use.");
+        }
+        return employeeRepository.save(employee);
     }
 
+    public Employee getEmployeeById(long id) {
+        return employeeRepository.findById(id).orElseThrow(
+            () -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found."));
+    }
 }

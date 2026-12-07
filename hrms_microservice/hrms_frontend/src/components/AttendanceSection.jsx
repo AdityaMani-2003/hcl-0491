@@ -14,8 +14,8 @@ export default function AttendanceSection() {
   return (
     <div className="stack-lg">
       <div className="section-intro">
-        <h1>Attendance Tracking &amp; Monthly Summary</h1>
-        <p>Record employee check-in / check-out logs and inspect monthly present-day counts.</p>
+        <h1>Attendance</h1>
+        <p>Log a workday or see how many days an employee worked this month.</p>
       </div>
 
       <div className="two-col">
@@ -25,7 +25,7 @@ export default function AttendanceSection() {
           subtitle="Ensure the employee ID is registered before marking attendance."
           submitLabel="Submit Attendance"
           onSubmitAction={(values) => {
-            if (values.outTime < values.inTime) {
+            if (values.outTime <= values.inTime) {
               throw new Error('Check-out timestamp must be after check-in timestamp.');
             }
             return hrmsApi.markAttendance({

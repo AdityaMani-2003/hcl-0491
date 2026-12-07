@@ -1,0 +1,22 @@
+name: staffline-hrms
+services:
+  mysql:
+    image: mysql:8.4
+    ports:
+      - "127.0.0.1:3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${HRMS_MYSQL_ROOT_PASSWORD:?Run scripts/setup-local.ps1 first}
+      MYSQL_DATABASE: abeshclhrms
+      MYSQL_USER: hrms_app
+      MYSQL_PASSWORD: ${HRMS_DB_PASSWORD:?Run scripts/setup-local.ps1 first}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./db/10-payroll.sql:/docker-entrypoint-initdb.d/10-payroll.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql --protocol=TCP -h 127.0.0.1 -u hrms_app -D hrms_payroll -e 'SELECT 1' >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 30s
+volumes:
+  mysql_data:

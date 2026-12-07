@@ -3,7 +3,6 @@ package com.abes.hrmsdatabase.model;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
-import jakarta.persistence.Table;
 
 @Entity
 
@@ -15,20 +14,18 @@ public class Employee {
     private String designation;
     private String stack;
     private String email;
-    private String password;
 
     // Default Constructor (Required by JPA)
     public Employee() {
     }
 
     // Parameterized Constructor
-    public Employee(long empId, String empName, String designation, String stack, String email, String password) {
+    public Employee(long empId, String empName, String designation, String stack, String email) {
         this.empId = empId;
         this.empName = empName;
         this.designation = designation;
         this.stack = stack;
         this.email = email;
-        this.password = password;
     }
 
     // Getters and Setters
@@ -70,13 +67,5 @@ public class Employee {
 
     public void setEmail(String email) {
         this.email = email;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
     }
 }

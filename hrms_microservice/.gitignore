@@ -4,3 +4,11 @@ target/
 node_modules/
 dist/
 *.log
+
+.env
+.env.*
+!.env.example
+*.sql.gz
+*.zip
+.local-run/
+dist-demo/

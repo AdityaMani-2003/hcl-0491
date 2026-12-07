@@ -1,66 +1,49 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { isDemo } from './api';
 import DashboardHome from './components/DashboardHome';
 import EmployeesSection from './components/EmployeesSection';
 import AttendanceSection from './components/AttendanceSection';
 import CompensationSection from './components/CompensationSection';
 import PayrollSection from './components/PayrollSection';
 
-const NAV_TABS = [
-  { id: 'overview', label: 'Overview' },
-  { id: 'employees', label: 'Employees' },
-  { id: 'attendance', label: 'Attendance' },
-  { id: 'compensation', label: 'Compensation' },
-  { id: 'payroll', label: 'Payroll' },
+const tabs = [
+  ['overview', 'Overview', DashboardHome],
+  ['employees', 'Employees', EmployeesSection],
+  ['attendance', 'Attendance', AttendanceSection],
+  ['compensation', 'Compensation', CompensationSection],
+  ['payroll', 'Payroll', PayrollSection],
 ];
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState('overview');
+  const [active, setActive] = useState('overview');
+  const [, , Page] = tabs.find(([id]) => id === active);
 
   return (
     <div className="app-shell">
+      <a className="skip-link" href="#main">Skip to content</a>
       <header className="topbar">
         <div className="topbar-inner">
-          <div className="brand-mark" onClick={() => setActiveTab('overview')} role="button" tabIndex={0}>
-            <span className="brand-badge">A</span>
-            <div>
-              <strong>AdityaHR</strong>
-              <span>Microservices Suite</span>
-            </div>
-          </div>
-
-          <nav className="topnav" aria-label="Workspace Sections">
-            {NAV_TABS.map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                className={activeTab === tab.id ? 'nav-pill active' : 'nav-pill'}
-                aria-current={activeTab === tab.id ? 'page' : undefined}
-                onClick={() => setActiveTab(tab.id)}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </nav>
-
-          <div className="owner-pill" title="Workspace Owner">
-            <span className="owner-initials">AM</span>
-            <span className="owner-name">Aditya Mani</span>
-          </div>
+          <button className="brand-mark" type="button" onClick={() => setActive('overview')}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <path d="M4 5h16v14H4zM8 9h8M8 12h8M8 15h5" />
+            </svg>
+            <strong>Staffline</strong>
+          </button>
+          <span className="workspace-label">{isDemo ? 'Demo mode' : 'Training workspace'}</span>
         </div>
+        <nav className="topnav" aria-label="HR sections">
+          {tabs.map(([id, label]) => (
+            <button key={id} type="button" className={active === id ? 'nav-pill active' : 'nav-pill'}
+              aria-current={active === id ? 'page' : undefined} onClick={() => setActive(id)}>
+              {label}
+            </button>
+          ))}
+        </nav>
       </header>
-
-      <main className="main-container">
-        {activeTab === 'overview' && <DashboardHome onNavigate={setActiveTab} />}
-        {activeTab === 'employees' && <EmployeesSection />}
-        {activeTab === 'attendance' && <AttendanceSection />}
-        {activeTab === 'compensation' && <CompensationSection />}
-        {activeTab === 'payroll' && <PayrollSection />}
+      <main id="main" className="main-container">
+        <Page onNavigate={setActive} />
       </main>
-
-      <footer className="app-footer">
-        <span>AdityaHR · Built by Aditya Mani Tripathi</span>
-        <span>Eureka :8761 · Gateway :8080 · Attendance :8081 · Payroll :8082</span>
-      </footer>
+      <footer className="app-footer">Staffline · HCL training project · Use sample data only</footer>
     </div>
   );
 }

@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import ResponseView from './ResponseView';
 
 export default function ActionCard({
-  badge,
   title,
   subtitle,
   submitLabel,
@@ -39,7 +38,6 @@ export default function ActionCard({
   return (
     <section className="card">
       <div className="card-header">
-        {badge && <span className="chip">{badge}</span>}
         <h2>{title}</h2>
         {subtitle && <p className="card-subtitle">{subtitle}</p>}
       </div>

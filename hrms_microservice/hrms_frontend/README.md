@@ -1,24 +1,9 @@
-# AdityaHR — React Frontend
+# Staffline frontend
 
-Workforce, Attendance, and Payroll UI built by **Aditya Mani Tripathi** for the HRMS Spring Boot Microservices architecture.
+The React app uses the Spring Cloud gateway for employee, attendance and payroll requests. See the [project README](../README.md) for MySQL and service startup.
 
-## Prerequisites
-- Node.js 20+ (Node 22 recommended)
-- Running backend services:
-  1. `hrmseurekaserver` (`8761`)
-  2. `HrmsDatabase` / `attendance-service` (`8081`)
-  3. `hrmsPayroll` / `payroll-service` (`8082`)
-  4. `hrmsapigateway` (`8080`)
+    npm ci
+    npm run dev
+    npm run build
 
-## Local Development
-```bash
-npm install
-npm run dev
-```
-Open `http://localhost:5173`. Vite proxies `/v1/user/api` and `/api/payroll` to the API Gateway at `http://localhost:8080`.
-
-## Production Build
-```bash
-npm run build
-```
-Generates optimized static assets in `dist/`.
+The development server listens at http://127.0.0.1:5173. This is a training app: use fictional data only.

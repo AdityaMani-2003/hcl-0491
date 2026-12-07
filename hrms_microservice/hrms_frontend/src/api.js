@@ -1,3 +1,7 @@
+import { demoRequest } from './demo.mjs';
+
+export const isDemo = import.meta.env.MODE === 'demo';
+
 const ATTENDANCE_BASE = '/v1/user/api';
 const PAYROLL_BASE = '/api/payroll';
 
@@ -18,8 +22,10 @@ export const formatFieldLabel = (key) =>
 export const toQueryString = (params) => new URLSearchParams(params).toString();
 
 async function request(path, method = 'GET', body) {
+  if (isDemo) return demoRequest(path, method, body);
   const response = await fetch(path, {
     method,
+    signal: AbortSignal.timeout(8000),
     headers: body ? { 'Content-Type': 'application/json' } : undefined,
     body: body ? JSON.stringify(body) : undefined,
   });
@@ -35,7 +41,7 @@ async function request(path, method = 'GET', body) {
   if (!response.ok) {
     const errMsg =
       (typeof parsed === 'object' && parsed?.message) ||
-      (typeof parsed === 'string' && parsed.trim()) ||
+      (typeof parsed === 'string' && !/<[a-z!/]/i.test(parsed) && parsed.trim()) ||
       `Request failed with HTTP ${response.status}`;
     throw new Error(errMsg);
   }
