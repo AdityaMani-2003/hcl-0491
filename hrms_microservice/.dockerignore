@@ -1,0 +1,15 @@
+.git
+.idea
+.vscode
+.env
+.env.*
+!.env.example
+.local-run
+**/node_modules
+**/target
+**/dist
+**/dist-demo
+*.log
+*.zip
+**/.original-ui-*
+**/.staffline-static-*

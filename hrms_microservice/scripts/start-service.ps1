@@ -14,6 +14,12 @@ if ($Service -in 'attendance','payroll' -and -not $env:HRMS_DB_PASSWORD) {
     if (-not $line) { throw 'HRMS_DB_PASSWORD is missing in .env.' }
     $env:HRMS_DB_PASSWORD = $line.Substring('HRMS_DB_PASSWORD='.Length)
 }
+if ($Service -eq 'attendance' -and -not $env:HRMS_ATTENDANCE_JDBC_URL) {
+    $env:HRMS_ATTENDANCE_JDBC_URL = 'jdbc:mysql://127.0.0.1:3307/abeshclhrms?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=Asia/Kolkata'
+}
+if ($Service -eq 'payroll' -and -not $env:HRMS_PAYROLL_JDBC_URL) {
+    $env:HRMS_PAYROLL_JDBC_URL = 'jdbc:mysql://127.0.0.1:3307/hrms_payroll?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=Asia/Kolkata'
+}
 Push-Location (Join-Path $project $modules[$Service])
 try {
     & .\mvnw.cmd spring-boot:run

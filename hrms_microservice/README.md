@@ -27,7 +27,7 @@ Then run the React app:
     npm ci
     npm run dev
 
-Open http://localhost:5173. The Vite development proxy sends API calls to localhost:8080. npm run build creates frontend assets; the API-dependent build requires a same-origin reverse proxy in any hosted environment. The separate AWS demo uses fictional data in the browser and is independent of these local services.
+Open http://localhost:5173. The Vite development proxy sends API calls to localhost:8080. The local startup script directs the services to the project-owned MySQL container on port 3307. Direct Spring Boot launches default to the local Workbench server on port 3306; set the JDBC URL, app username, and password explicitly if you use that connection. `npm run build` creates the live-backend frontend assets. `npm run build:demo` creates a separate in-memory browser demo that does not use Spring Boot or MySQL.
 
 To stop the database without deleting its volume: docker compose stop mysql. Do not run docker compose down -v unless you intentionally want to delete the demo database. Keep the generated .env with its Docker volume: changing it alone will not rotate passwords in an initialized database.
 
@@ -36,6 +36,10 @@ To stop the database without deleting its volume: docker compose stop mysql. Do 
 Run node scripts/smoke-local.mjs after all services and the Vite server are up. This creates a fictional employee and exercises attendance and payroll through the frontend proxy.
 
 For a standalone demo, run npm run build:demo from hrms_frontend. The dist-demo output uses in-memory sample data only and requires no MySQL or backend.
+
+## Deploy the full stack to AWS
+
+The [EC2 guide](docs/AWS-EC2-DEMO.md) covers the private Spring Boot and MySQL stack. The [public AWS demo](https://staffline-hrms-demo.amplify.app/) runs with sample data only.
 
 ## Existing MySQL installation
 
