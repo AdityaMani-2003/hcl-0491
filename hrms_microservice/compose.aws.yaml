@@ -121,7 +121,7 @@ services:
       gateway:
         condition: service_started
     ports:
-      - "127.0.0.1:${HRMS_WEB_PORT:-8088}:80"
+      - "${HRMS_WEB_BIND:-127.0.0.1}:${HRMS_WEB_PORT:-8088}:80"
 
 volumes:
   mysql_data:

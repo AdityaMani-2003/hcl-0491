@@ -27,3 +27,7 @@ To check the instance after bootstrap:
 To update after a reviewed push, run git pull --ff-only from /opt/hrms-repository, then run the bootstrap script again. To stop the application, use docker compose -f compose.aws.yaml down without -v. The MySQL volume persists until explicitly deleted or the backing disk is lost.
 
 Check credit usage during the demo. When finished, remove the instance and any unwanted retained storage or addresses. Do not upgrade the AWS account plan just to run this exercise.
+
+## Optional public training link
+
+For a short training submission using a newly initialized, fictional database, you can opt in to serving the live stack on the instance's public IPv4. Add `export HRMS_PUBLIC_TRAINING_DEMO=1` directly below the shell script's shebang before using it as EC2 user data, and allow inbound TCP 80. The reverse proxy applies request and body-size limits; only the frontend and its two app API routes are reachable. Keep MySQL and all internal service ports closed. No user login or HTTPS is configured, so never enter real employee data, credentials, or other sensitive information. Disable this public endpoint after the review.

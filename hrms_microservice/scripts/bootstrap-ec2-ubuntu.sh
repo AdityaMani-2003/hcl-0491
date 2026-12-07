@@ -5,6 +5,10 @@ REPO_URL="https://github.com/AdityaMani-2003/hcl-0491.git"
 APP_DIR="/opt/hrms-repository"
 APP_PATH="$APP_DIR/hrms_microservice"
 
+if [[ "${HRMS_PUBLIC_TRAINING_DEMO:-0}" == 1 ]]; then
+  export HRMS_WEB_BIND=0.0.0.0 HRMS_WEB_PORT=80
+fi
+
 if [[ "${EUID}" -ne 0 ]]; then
   echo "Run this script with sudo."
   exit 1
